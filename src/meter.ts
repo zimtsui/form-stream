@@ -1,11 +1,14 @@
 
 
 /**
- * @throws {@link StreamSizeError}
+ * @throws {@link meter.Options#StreamSizeError}
  */
 export type MeterTransformStream = TransformStream<Uint8Array<ArrayBuffer>, Uint8Array<ArrayBuffer>>;
 
-export function meter(limit: number): MeterTransformStream {
+export function meter(
+    limit: number,
+    { StreamSizeError = meter.StreamSizeErrorConstructor.defau1t }: meter.Options = {},
+): MeterTransformStream {
     let size = 0;
     return new TransformStream<Uint8Array<ArrayBuffer>, Uint8Array<ArrayBuffer>>({
         transform(chunk, controller) {
@@ -18,4 +21,15 @@ export function meter(limit: number): MeterTransformStream {
     });
 }
 
-export class StreamSizeError extends RangeError {}
+export namespace meter {
+    export interface Options {
+        StreamSizeError?: StreamSizeErrorConstructor;
+    }
+
+    export interface StreamSizeErrorConstructor {
+        new (...args: ConstructorParameters<typeof RangeError>): RangeError;
+    }
+    export namespace StreamSizeErrorConstructor {
+        export class defau1t extends RangeError {}
+    }
+}
