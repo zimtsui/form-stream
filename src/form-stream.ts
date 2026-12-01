@@ -19,7 +19,7 @@ export type ParsingAsyncGenerator = AsyncGenerator<Entry, void, void>;
  */
 export async function* parse(
     contentType: MIMEType,
-    body: ReadableStream<Uint8Array>,
+    body: ReadableStream<Uint8Array<ArrayBuffer>>,
     { maxHeaderSize = defaultMaxHeaderSize, signal }: Options = {},
 ): ParsingAsyncGenerator {
     if (!Number.isSafeInteger(maxHeaderSize) || maxHeaderSize < 0)
@@ -36,10 +36,10 @@ export async function* parse(
         const decoder = createBodyDecoder(encoding);
         let cancelled = false;
         let bodyFailure: { reason: unknown } | undefined;
-        const chunks = new ReadableStream<Uint8Array>({
+        const chunks = new ReadableStream<Uint8Array<ArrayBuffer>>({
             async pull(controller) {
                 let emitted = false;
-                const enqueue = (chunk: Uint8Array) => {
+                const enqueue = (chunk: Uint8Array<ArrayBuffer>) => {
                     controller.enqueue(chunk);
                     emitted = true;
                 };

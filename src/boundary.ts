@@ -7,7 +7,7 @@ const dash = 0x2d;
 
 export class Boundary {
     protected input: StreamInput;
-    protected pattern: Uint8Array;
+    protected pattern: Uint8Array<ArrayBuffer>;
 
     public constructor(boundary: string, input: StreamInput) {
         this.input = input;
@@ -81,7 +81,7 @@ export class Boundary {
         throw new RequestSyntaxError('Missing first multipart delimiter');
     }
 
-    public body(): () => Promise<Uint8Array | Delimiter> {
+    public body(): () => Promise<Uint8Array<ArrayBuffer> | Delimiter> {
         const input = this.input;
         // In a header-only part, the CRLF consumed after the headers is
         // already the leading CRLF of the delimiter.

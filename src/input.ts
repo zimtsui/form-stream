@@ -13,20 +13,20 @@ export function isSpace(byte: number | undefined): boolean {
 }
 
 export class StreamInput implements Disposable {
-    protected chunk: Uint8Array = empty;
+    protected chunk: Uint8Array<ArrayBuffer> = empty;
     protected offset = 0;
-    protected reader?: ReadableStreamDefaultReader<Uint8Array>;
+    protected reader?: ReadableStreamDefaultReader<Uint8Array<ArrayBuffer>>;
     protected abortListener?: Disposable;
     protected eof = false;
 
-    public constructor(source: ReadableStream<Uint8Array>, protected readonly signal?: AbortSignal) {
+    public constructor(source: ReadableStream<Uint8Array<ArrayBuffer>>, protected readonly signal?: AbortSignal) {
         this.reader = source.getReader();
         if (!signal) return;
         if (signal.aborted) this.close(signal.reason);
         else this.abortListener = addAbortListener(signal, () => this.close(signal.reason));
     }
 
-    public getChunk(): Uint8Array {
+    public getChunk(): Uint8Array<ArrayBuffer> {
         this.signal?.throwIfAborted();
         return this.chunk;
     }

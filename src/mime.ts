@@ -11,7 +11,7 @@ type DispositionMetadata = Pick<Entry, 'name' | 'filename'>;
 type BodyMetadata = Omit<Entry, 'chunks'> & { encoding: TransferEncoding };
 
 async function readHeaderBlock(input: StreamInput, maxHeaderSize: number): Promise<string> {
-    const chunks: Uint8Array[] = [];
+    const chunks: Uint8Array<ArrayBuffer>[] = [];
     let remaining = maxHeaderSize;
     let atLineStart = true;
     let afterCR = false;

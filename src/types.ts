@@ -5,7 +5,7 @@ export interface Entry {
     name: string;
     filename?: string;
     contentType?: MIMEType;
-    chunks: ReadableStream<Uint8Array>;
+    chunks: ReadableStream<Uint8Array<ArrayBuffer>>;
 }
 
 export class RequestSyntaxError extends SyntaxError {}

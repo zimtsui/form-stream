@@ -6,11 +6,11 @@ const latin1Decoder = new TextDecoder('latin1');
 export type TransferEncoding = 'identity' | 'base64' | 'quoted-printable';
 
 interface EmitChunk {
-    (chunk: Uint8Array): void;
+    (chunk: Uint8Array<ArrayBuffer>): void;
 }
 
 interface BodyDecoder {
-    write(chunk: Uint8Array, emit: EmitChunk): void;
+    write(chunk: Uint8Array<ArrayBuffer>, emit: EmitChunk): void;
     finish(emit: EmitChunk): void;
 }
 
@@ -38,7 +38,7 @@ function base64Decoder(): BodyDecoder {
                 if (remainder) throw new RequestSyntaxError('Invalid base64 padding');
                 padded = true;
             }
-            let decoded: Uint8Array;
+            let decoded: Uint8Array<ArrayBuffer>;
             try {
                 decoded = Uint8Array.fromBase64(groups, { lastChunkHandling: 'strict' });
             } catch (error) {
@@ -64,7 +64,7 @@ function hexDigit(byte: number | undefined): number {
     throw new RequestSyntaxError('Invalid quoted-printable escape');
 }
 
-function decodeQuotedPrintableLine(line: Uint8Array, length: number, terminated: boolean): Uint8Array {
+function decodeQuotedPrintableLine(line: Uint8Array<ArrayBuffer>, length: number, terminated: boolean): Uint8Array<ArrayBuffer> {
     const softBreak = terminated && line[length - 1] === equals;
     const end = length - Number(softBreak);
     const hardBreak = terminated && !softBreak;
