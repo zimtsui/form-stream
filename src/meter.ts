@@ -27,7 +27,7 @@ export namespace meter {
     }
 
     export interface StreamSizeErrorConstructor {
-        new (...args: ConstructorParameters<typeof RangeError>): RangeError;
+        new (message: string): RangeError;
     }
     export namespace StreamSizeErrorConstructor {
         export class defau1t extends RangeError {}
