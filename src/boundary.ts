@@ -1,5 +1,5 @@
 import { CR, LF, isSpace, outputChunkSize, type StreamInput } from './input.ts';
-import { RequestSyntaxError } from './types.ts';
+import { FormSyntaxError } from './types.ts';
 
 export type Delimiter = 'next' | 'close';
 
@@ -78,7 +78,7 @@ export class Boundary {
                 matched = delimiter === 'close' ? 2 : 0;
             }
         }
-        throw new RequestSyntaxError('Missing first multipart delimiter');
+        throw new FormSyntaxError('Missing first multipart delimiter');
     }
 
     public body(): () => Promise<Uint8Array<ArrayBuffer> | Delimiter> {
@@ -90,7 +90,7 @@ export class Boundary {
         return async () => {
             while (matched !== this.pattern.length) {
                 if (input.getByte() === undefined && !await input.fill()) {
-                    const ErrorType = input.reachedEOF ? RequestSyntaxError : SyntaxError;
+                    const ErrorType = input.reachedEOF ? FormSyntaxError : SyntaxError;
                     throw new ErrorType('Unexpected end of multipart body');
                 }
                 const chunk = input.getChunk();
@@ -116,7 +116,7 @@ export class Boundary {
             // RFC 2046 reserves the boundary prefix at the start of a body line.
             const delimiter = await this.suffix();
             if (delimiter === 'invalid' || delimiter === 'missing') {
-                const ErrorType = delimiter === 'missing' && !input.reachedEOF ? SyntaxError : RequestSyntaxError;
+                const ErrorType = delimiter === 'missing' && !input.reachedEOF ? SyntaxError : FormSyntaxError;
                 throw new ErrorType('Invalid multipart delimiter suffix');
             }
             return delimiter;

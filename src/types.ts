@@ -8,6 +8,6 @@ export interface Entry {
     chunks: ReadableStream<Uint8Array<ArrayBuffer>>;
 }
 
-export class RequestSyntaxError extends SyntaxError {}
-export class RequestRangeError extends RangeError {}
-export class RequestTypeError extends TypeError {}
+export class FormSyntaxError extends SyntaxError {}
+export class FormRangeError extends RangeError {}
+export class FormTypeError extends TypeError {}

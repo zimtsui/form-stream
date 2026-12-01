@@ -28,8 +28,7 @@ export async function receive(request: Request): Promise<void> {
 
 ## Compromises
 
--   `Content-Type` in request and form entries are parsed by `MIMEType` from `node:util`, which may not fully comply with the relative RFC.
-<!-- -   请求的 `Content-Type` 仅支持 `multipart/form-data`，不支持 `multipart/mixed`。 -->
+-   `Content-Type` of the request and `Content-Type` of the form entries are parsed by `MIMEType` from `node:util`, which may not fully comply with the relative RFC.
 -   `name` or `filename` in the `Content-Disposition` of form entries do not support parameter continuation.
 -   Only ASCII is supported as the form charset.
 -   decoding and unescaping comply with HTML rules instead of RFC 7578/5322 rules.

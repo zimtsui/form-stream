@@ -4,13 +4,13 @@ import { Boundary, type Delimiter } from './boundary.ts';
 import { createBodyDecoder } from './encoding.ts';
 import { StreamInput } from './input.ts';
 import { readBoundary, readMetadata } from './mime.ts';
-import type { Entry, RequestRangeError, RequestSyntaxError, RequestTypeError } from './types.ts';
+import type { Entry, FormRangeError, FormSyntaxError, FormTypeError } from './types.ts';
 
 
 /**
- * @throws {@link RequestSyntaxError}
- * @throws {@link RequestRangeError}
- * @throws {@link RequestTypeError}
+ * @throws {@link FormSyntaxError}
+ * @throws {@link FormRangeError}
+ * @throws {@link FormTypeError}
  */
 export type ParsingAsyncGenerator = AsyncGenerator<Entry, void, void>;
 
