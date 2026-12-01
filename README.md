@@ -2,6 +2,8 @@
 
 [![NPM Version](https://img.shields.io/npm/v/@zimtsui/form-stream?style=flat-square)](https://www.npmjs.com/package/@zimtsui/form-stream)
 
+In Node.js, Form Stream parses a binary stream of `multipart/form-data` into streams of form entries.
+
 ## Examples
 
 ```ts
@@ -26,7 +28,10 @@ export async function receive(request: Request): Promise<void> {
 
 ## Compromises
 
--   请求和 Form entry 中的 `Content-Type` 被直接使用 `node:util` 的 `MIMEType` 解析，不一定完全符合标准。
--   请求的 `Content-Type` 仅支持 `multipart/form-data`，不支持 `multipart/mixed`。
--   Form entry 的 `Content-Disposition` 中的 `name` 或 `filename` 不支持 parameter continuation。
--   由于 [`multipart/form-data` 的坑](./TRAPS.md)太多了，本软件仅支持 ASCII 作为 form charset，解码和解转义按照 HTML 规则而非 RFC 7578/5322 规则。
+-   `Content-Type` in request and form entries are parsed by `MIMEType` from `node:util`, which may not fully comply with the relative RFC.
+<!-- -   请求的 `Content-Type` 仅支持 `multipart/form-data`，不支持 `multipart/mixed`。 -->
+-   `name` or `filename` in the `Content-Disposition` of form entries do not support parameter continuation.
+-   Only ASCII is supported as the form charset.
+-   decoding and unescaping comply with HTML rules instead of RFC 7578/5322 rules.
+
+## [Gotchas of multipart/form-data](./GOTCHAS.md)
